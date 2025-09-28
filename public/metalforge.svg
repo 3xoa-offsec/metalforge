@@ -1,0 +1,98 @@
+<svg width="800" height="400" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <!-- Gradient definitions for metallic effects -->
+        <linearGradient id="metalGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#E8E8E8;stop-opacity:1" />
+            <stop offset="25%" style="stop-color:#FFFFFF;stop-opacity:1" />
+            <stop offset="50%" style="stop-color:#C0C0C0;stop-opacity:1" />
+            <stop offset="75%" style="stop-color:#808080;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#404040;stop-opacity:1" />
+        </linearGradient>
+        
+        <linearGradient id="fireGradient" x1="0%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" style="stop-color:#FF4500;stop-opacity:1" />
+            <stop offset="50%" style="stop-color:#FF6B35;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#FFD700;stop-opacity:1" />
+        </linearGradient>
+        
+        <radialGradient id="glowGradient" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" style="stop-color:#FFD700;stop-opacity:0.8" />
+            <stop offset="70%" style="stop-color:#FF6B35;stop-opacity:0.3" />
+            <stop offset="100%" style="stop-color:#FF4500;stop-opacity:0.1" />
+        </radialGradient>
+        
+        <!-- Drop shadow filter -->
+        <filter id="dropShadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="3" dy="3" stdDeviation="3" flood-color="#000000" flood-opacity="0.3"/>
+        </filter>
+        
+        <!-- Subtle background pattern -->
+        <pattern id="gridPattern" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#2a2a2a" stroke-width="1" opacity="0.1"/>
+        </pattern>
+    </defs>
+    
+    <!-- Background -->
+    <rect width="800" height="400" fill="#1a1a1a"/>
+    <rect width="800" height="400" fill="url(#gridPattern)"/>
+    
+    <!-- Glow effect background -->
+    <ellipse cx="400" cy="200" rx="300" ry="150" fill="url(#glowGradient)" opacity="0.6"/>
+    
+    <!-- Anvil base -->
+    <rect x="300" y="280" width="200" height="40" rx="5" fill="url(#metalGradient)" filter="url(#dropShadow)"/>
+    
+    <!-- Anvil body -->
+    <path d="M 320 280 L 480 280 L 470 240 L 450 220 L 350 220 L 330 240 Z" fill="url(#metalGradient)" filter="url(#dropShadow)"/>
+    
+    <!-- Anvil horn -->
+    <path d="M 480 260 L 520 250 L 530 270 L 480 280 Z" fill="url(#metalGradient)" filter="url(#dropShadow)"/>
+    
+    <!-- Hammer -->
+    <rect x="250" y="180" width="80" height="15" rx="7" fill="url(#metalGradient)" transform="rotate(-30 290 187)" filter="url(#dropShadow)"/>
+    <rect x="285" y="160" width="10" height="60" fill="#8B4513" transform="rotate(-30 290 190)"/>
+    
+    <!-- Fire/sparks effects -->
+    <circle cx="380" cy="220" r="3" fill="#FFD700" opacity="0.8">
+        <animate attributeName="opacity" values="0.3;1;0.3" dur="1.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="420" cy="230" r="2" fill="#FF6B35" opacity="0.6">
+        <animate attributeName="opacity" values="0.2;0.8;0.2" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="360" cy="240" r="4" fill="#FF4500" opacity="0.7">
+        <animate attributeName="opacity" values="0.4;1;0.4" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    
+    <!-- Metal sparks -->
+    <g opacity="0.8">
+        <path d="M 390 210 L 395 205 M 410 225 L 415 220 M 370 235 L 375 230" stroke="#FFD700" stroke-width="2" stroke-linecap="round">
+            <animate attributeName="opacity" values="0;1;0" dur="0.5s" repeatCount="indefinite"/>
+        </path>
+    </g>
+    
+    <!-- Main text: METALFORGE -->
+    <text x="400" y="120" font-family="Arial, sans-serif" font-size="48" font-weight="bold" text-anchor="middle" fill="url(#metalGradient)" filter="url(#dropShadow)">
+        METALFORGE
+    </text>
+    
+    <!-- Developer attribution -->
+    <text x="400" y="160" font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#C0C0C0">
+        developed by 3xoa for OffSec Community
+    </text>
+    
+    
+    <!-- Decorative elements -->
+    <line x1="200" y1="140" x2="280" y2="140" stroke="url(#metalGradient)" stroke-width="3" stroke-linecap="round"/>
+    <line x1="520" y1="140" x2="600" y2="140" stroke="url(#metalGradient)" stroke-width="3" stroke-linecap="round"/>
+    
+    <!-- Side decorative gears -->
+    <circle cx="150" cy="200" r="25" fill="none" stroke="url(#metalGradient)" stroke-width="3">
+        <animateTransform attributeName="transform" type="rotate" values="0 150 200;360 150 200" dur="8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="150" cy="200" r="15" fill="none" stroke="url(#metalGradient)" stroke-width="2"/>
+    
+    <circle cx="650" cy="200" r="25" fill="none" stroke="url(#metalGradient)" stroke-width="3">
+        <animateTransform attributeName="transform" type="rotate" values="360 650 200;0 650 200" dur="6s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="650" cy="200" r="15" fill="none" stroke="url(#metalGradient)" stroke-width="2"/>
+</svg>

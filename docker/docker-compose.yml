@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  metalforge:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: metalforge-ai
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - OLLAMA_ENABLED=${OLLAMA_ENABLED:-true}
+      - OLLAMA_HOST=http://ollama:11434
+      - OUTPUT_DIR=/app/outputs
+      - CACHE_ENABLED=true
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    volumes:
+      - metalforge_outputs:/app/outputs
+      - metalforge_cache:/app/cache
+      - metalforge_workspace:/app/workspace
+    networks:
+      - metalforge-network
+    depends_on:
+      - ollama
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: metalforge-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - metalforge-network
+    restart: unless-stopped
+    command: serve
+
+  # Optional: Web UI for Ollama
+  ollama-webui:
+    image: ghcr.io/ollama-webui/ollama-webui:main
+    container_name: metalforge-ollama-webui
+    ports:
+      - "3000:8080"
+    environment:
+      - OLLAMA_API_BASE_URL=http://ollama:11434/api
+    networks:
+      - metalforge-network
+    depends_on:
+      - ollama
+    restart: unless-stopped
+
+volumes:
+  metalforge_outputs:
+    driver: local
+  metalforge_cache:
+    driver: local
+  metalforge_workspace:
+    driver: local
+  ollama_data:
+    driver: local
+
+networks:
+  metalforge-network:
+    driver: bridge

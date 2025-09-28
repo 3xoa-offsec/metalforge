@@ -1,0 +1,45 @@
+# Core dependencies
+rich
+click
+pyfiglet
+gitpython
+pyyaml
+requests
+pathlib2
+semver
+
+# AI Cloud Integration
+google-generativeai
+
+# Zero-Day Detection
+transformers
+torch
+sentence-transformers
+numpy
+
+# Security Analysis
+bandit
+semgrep
+
+# Async Processing
+aiohttp
+asyncio
+uvloop
+
+# Database Management
+sqlalchemy
+alembic
+
+# Development and Testing
+pytest
+pytest-cov
+black
+flake8
+
+# Enhanced Security Analysis
+safety
+cyclonedx-bom
+
+# Performance Monitoring
+psutil
+memory-profiler
